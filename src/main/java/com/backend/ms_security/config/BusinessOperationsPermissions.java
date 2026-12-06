@@ -85,6 +85,14 @@ final class BusinessOperationsPermissions {
             new BusinessPermissionDef("GET", "/api/v1/torneos-desarrollo/{id}/desarrollo", true),
             new BusinessPermissionDef("GET", "/api/v1/torneos/{id}/tabla-posiciones", true),
             new BusinessPermissionDef("GET", "/api/v1/torneos-desarrollo/{id}/tabla-posiciones", true),
+            // Chat entre usuarios (HU-GH-01). Tiempo real por Socket.IO (namespace /chat) validado con GET /api/v1/chat/conversaciones;
+            // la busqueda por correo exige POST /api/v1/chat/conversaciones.
+            new BusinessPermissionDef("GET", "/api/v1/chat/destinatarios", true),
+            new BusinessPermissionDef("GET", "/api/v1/chat/conversaciones", true),
+            new BusinessPermissionDef("POST", "/api/v1/chat/conversaciones", true),
+            new BusinessPermissionDef("GET", "/api/v1/chat/conversaciones/{id}/mensajes", true),
+            new BusinessPermissionDef("POST", "/api/v1/chat/conversaciones/{id}/mensajes", true),
+            new BusinessPermissionDef("PATCH", "/api/v1/chat/conversaciones/{id}/leidos", true),
             // Stubs de desarrollo (deshabilitar en produccion)
             new BusinessPermissionDef("POST", "/api/v1/stubs/seed", false),
             new BusinessPermissionDef("GET", "/api/v1/stubs/health", true),
