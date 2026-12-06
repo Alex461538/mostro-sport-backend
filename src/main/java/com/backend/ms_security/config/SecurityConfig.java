@@ -74,6 +74,11 @@ public class SecurityConfig {
                                 HttpMethod.POST,
                                 "/api/internal/security/permissions-validation"
                         ).authenticated()
+                        // Busqueda de usuario por correo para chat (el permiso se valida en el controlador)
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/api/internal/security/usuarios/por-correo"
+                        ).authenticated()
                         .anyRequest().access(dynamicAuthorizationManager)
                 )
                 .oauth2ResourceServer(resourceServer -> resourceServer

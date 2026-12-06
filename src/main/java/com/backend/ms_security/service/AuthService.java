@@ -182,6 +182,17 @@ public class AuthService {
         return toMe(user);
     }
 
+    /**
+     * Busca un usuario por correo (uso interno: negocio lo usa para iniciar chats).
+     * Lanza NOT_FOUND si no existe.
+     */
+    @Transactional(readOnly = true)
+    public MeResponseDTO findByEmail(String email) {
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new ApplicationException(ErrorCase.NOT_FOUND, "Usuario no encontrado."));
+        return toMe(user);
+    }
+
     private MeResponseDTO toMe(User user) {
         List<String> roles = userRoleRepository.findAllByUserId(user.getId()).stream()
                 .map(userRole -> userRole.getRole().getName())
